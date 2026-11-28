@@ -18,3 +18,9 @@ group by customer_name
 having count(*) > 1;
 
 
+SELECT customer_name, country,
+dense_rank() OVER(PARTITION BY country ORDER BY customer_name desc)
+FROM customers
+
+
+
