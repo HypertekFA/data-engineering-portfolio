@@ -1,0 +1,59 @@
+input = 'swiss'
+
+dict = {}
+
+for char in input:
+  if char in dict:
+    dict[char] = dict[char]+1
+  else:
+    dict[char] = 1
+
+for key in dict.keys():
+  if dict[key] == 1:
+    print(dict[key], key)
+    break
+
+for char in input:
+  if dict[char] ==1:
+      print(char)
+      break
+
+input = 'aabcccccaaa'
+output = 'a2b1c5a3'
+comparest = []
+count =1 
+for i in range(1, len(input)): 
+  if input[i] == input[i-1]: # c = a false a = a true a = a true
+    count = count+1 # 2 3
+  else:
+    comparest.append(input[i-1] + str(count)) # c5
+    count =1 # count =1 
+    
+comparest.append(input[-1] + str(count))
+output = ''.join(comparest)
+
+print(output)
+
+input = 'programming'
+output = 'progamin'
+
+placeholder = []
+st = set()
+
+for char in input:
+  if char not in st:
+    placeholder.append(char)
+    st.add(char)
+output = ''.join(placeholder)
+
+print(output)
+
+for i in range(1,15+1):
+  if i %3==0 and i%5==0:
+    print('FizzBuzz')
+  elif i %5==0:
+    print('Buzz')
+  elif i %3==0:
+    print('Fizz')
+  else:
+    print(i)
