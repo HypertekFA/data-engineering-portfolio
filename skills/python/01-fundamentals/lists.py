@@ -20,3 +20,6 @@ names.pop()
 names.insert(1, "blueberry")
 print(names)
 
+input = {'a':1, 'b':2}, {'c':3, 'd':4}
+output = {}
+
