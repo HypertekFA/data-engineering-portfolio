@@ -12,6 +12,6 @@ if __name__ == "__main__":
                  .reduceByKey(lambda a, b: a + b)).map(lambda x : (x[1], x[0])).sortByKey(ascending=True)
 
     print(rddOutPut.collect())
-
+    spark.stop()
 
 
