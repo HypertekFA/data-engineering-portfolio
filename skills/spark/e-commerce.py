@@ -43,6 +43,21 @@ if __name__ == "__main__":
 
     customer_spending_rdd.coalesce(1).saveAsTextFile("output/customer_spending")
 
+    order_list = [
+        (1, 101, 5001, 'Laptop', 'Electronics', 1000.0, 1),
+        (2, 102, 5002, 'Headphones', 'Electronics',50.0, 2),
+        (3, 101, 5003, 'Book', 'Books', 20.0, 3),
+        (4, 103, 5004, 'Laptop', 'Electronics', 1000.0, 1),
+        (5, 102, 5005, 'Chair', 'Furniture', 150.0, 1)
+    ]
+
+    order_list = spark.sparkContext.parallelize(order_list)
+
+    tuple_list = order_list.map(lambda x: (x[1], x[3], float(x[5]) * int(x[6]))).collect()
+    print("Customer spending and products:")
+    for customer, product, spending in tuple_list:
+        print(f"Customer {customer} bought {product} and spent ${spending}")
+
 
 
 
